@@ -287,6 +287,15 @@ table.ck td.ok{color:var(--jade);font-weight:700}
   color:var(--paper);font-family:var(--sans);font-size:12px;padding:7px 16px;border-radius:2px;opacity:0;
   pointer-events:none;transition:.2s;z-index:99}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+/* 首屏载入占位：数据下载期间别让读者看空白 */
+.boot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  min-height:52vh;color:var(--ink3);font-family:var(--sans);text-align:center}
+.boot b{font-family:var(--serif);font-size:17px;color:var(--ink2);letter-spacing:2px;font-weight:600}
+.boot span{font-size:11.5px;letter-spacing:.3px}
+.bspin{width:26px;height:26px;border:2px solid var(--paper3);border-top-color:var(--cinnabar);
+  border-radius:50%;animation:bspin .9s linear infinite}
+@keyframes bspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.bspin{animation:none}}
 /* ===== 窄屏：左右栏改抽屉，不再直接删掉 ===== */
 .mnav{display:none;gap:6px;margin-left:auto}
 .mnav button{font-family:var(--sans);font-size:12.5px;padding:6px 11px;border:1px solid var(--rule2);
@@ -417,7 +426,11 @@ table.ck td.ok{color:var(--jade);font-weight:700}
       <button data-t="graph">图谱<kbd>6</kbd></button>
       <button data-t="script">口播<kbd>7</kbd></button>
     </div>
-    <div class="pane" id="pane"></div>
+    <div class="pane" id="pane"><div class="boot">
+      <div class="bspin"></div>
+      <b>正在载入全书</b>
+      <span>30 卷 502 条 · 2542 段　首次约 3–6 秒，之后走缓存</span>
+    </div></div>
   </div>
 
   <!-- ===== 右：工具 ===== -->

@@ -28,34 +28,39 @@ ART = ROOT / "assets"
 
 
 def split_template(tpl: str, data_json: str):
-    """把模板拆成 index.html / app.css / app.js / data.js 四块。"""
+    """把模板拆成 index.html / app.css / app.js / data.js 四块。
+
+    注意：模板 head 里可能还有别的内联 <script>（如字体注入），
+    所以不能靠正则去「找最后一个 script」，必须用 const DB 的位置反查边界。
+    """
     m_css = re.search(r"<style>(.*?)</style>", tpl, re.S)
     if not m_css:
         raise SystemExit("模板里找不到 <style> 块")
     css = m_css.group(1)
 
-    m_js = re.search(r"<script>(.*?)</script>\s*</body>", tpl, re.S)
-    if not m_js:
-        raise SystemExit("模板里找不到主 <script> 块")
-    js = m_js.group(1)
-
-    # 数据行：const DB = {...};  单独抽成 data.js
-    i = js.find("const DB = ")
-    if i < 0:
+    i_db = tpl.find("const DB = ")
+    if i_db < 0:
         raise SystemExit("模板脚本里找不到 const DB 数据行")
-    j = js.find("\n", i)
-    db_line = js[i:j].rstrip()
+    a = tpl.rfind("<script>", 0, i_db)
+    b = tpl.find("</script>", i_db)
+    if a < 0 or b < 0:
+        raise SystemExit("定位不到主 <script> 块边界")
+    b += len("</script>")
+    block = tpl[a:b]
+
+    inner = tpl[a + len("<script>"):b - len("</script>")]
+    j = inner.find("\n", inner.find("const DB = "))
+    db_line = inner[: j].strip() if j > 0 else inner.strip()
     if not db_line.endswith(";"):
         db_line += ";"
-    app_js = js[j:].lstrip("\n")
+    app_js = inner[j:].lstrip("\n") if j > 0 else ""
 
-    html = tpl
-    html = html.replace(m_css.group(0),
-                        '<link rel="stylesheet" href="assets/css/app.css">')
+    html = tpl.replace(m_css.group(0),
+                       '<link rel="stylesheet" href="assets/css/app.css">')
     html = html.replace(
-        m_js.group(0),
+        block,
         '<script src="assets/js/data.js"></script>\n'
-        '<script src="assets/js/app.js"></script>\n</body>')
+        '<script src="assets/js/app.js"></script>')
     return html, css, app_js, db_line.replace("/*__DATA__*/", data_json)
 
 

@@ -5,8 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>唐律疏议名例篇 · 工作台</title>
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"></noscript>
+<script>
+/* 字体只在页面 load 之后注入：站外字体再慢也不挡首屏，加载失败就退回系统宋体 */
+(function(){
+  var href='https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap';
+  function add(){ var l=document.createElement('link'); l.rel='stylesheet'; l.href=href; document.head.appendChild(l); }
+  if(document.readyState==='complete') add();
+  else window.addEventListener('load', add, {once:true});
+})();
+</script>
 <link rel="stylesheet" href="assets/css/app.css">
 </head>
 <body>

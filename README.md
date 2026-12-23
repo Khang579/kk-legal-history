@@ -2,7 +2,8 @@
 
 《故唐律疏議》全书 **30 卷 502 条** 的研读工作台。纯静态前端，无后端、无数据库、无构建步骤 —— 克隆下来打开就能用，推到 GitHub 就能挂在 Pages 上。
 
-> 线上地址（Pages 开通后）：`https://<你的用户名>.github.io/<仓库名>/`
+> 线上地址：**https://khang579.github.io/kk-legal-history/**
+> 仓库：**https://github.com/Khang579/kk-legal-history**
 
 ---
 

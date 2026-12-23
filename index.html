@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>唐律疏议名例篇 · 工作台</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+<div class="top">
+  <div class="seal">律令<br>判牍</div>
+  <div class="tt">唐律疏议 · 名例篇<small>研读工作台</small></div>
+  <div class="mnav">
+    <button id="btnL" aria-label="打开条文目录">☰ 条文</button>
+    <button id="btnR" aria-label="打开笔记与掌握度">工具</button>
+  </div>
+  <div class="glyph" id="glyph">
+    <button data-g="sim" class="on">简体</button>
+    <button data-g="tran">繁体</button>
+    <button data-g="dual">对照</button>
+  </div>
+  <div class="search"><input id="q" placeholder="检索条文 / 疏议 / 注" autocomplete="off"></div>
+  <div class="prog"><div class="ring" id="ring"><i id="pct">0%</i></div><span id="progTxt"></span></div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="body">
+  <!-- ===== 左：条文树 ===== -->
+  <div class="col-l">
+    <div class="closeBar"><b>条文目录</b><button data-close>收起 ✕</button></div>
+    <div class="filters" id="filters">
+      <button data-f="all" class="on">全部</button>
+      <button data-f="todo">未学</button>
+      <button data-f="doing">在读</button>
+      <button data-f="done">已熟</button>
+      <button data-f="wrong" title="断案答错的条，会自动回到复习队列">错题 <b id="fWrongN">0</b></button>
+    </div>
+    <div class="tree" id="tree"></div>
+  </div>
+
+  <!-- ===== 中：工作区 ===== -->
+  <div class="col-c">
+    <div class="tabs" id="tabs">
+      <button data-t="read" class="on">精读<kbd>1</kbd></button>
+      <button data-t="scene">情境<kbd>2</kbd></button>
+      <button data-t="quiz">断案<kbd>3</kbd></button>
+      <button data-t="recite">背诵<kbd>4</kbd></button>
+      <button data-t="coll">校勘<kbd>5</kbd></button>
+      <button data-t="graph">图谱<kbd>6</kbd></button>
+      <button data-t="script">口播<kbd>7</kbd></button>
+    </div>
+    <div class="pane" id="pane"></div>
+  </div>
+
+  <!-- ===== 右：工具 ===== -->
+  <div class="col-r">
+    <div class="closeBar"><b>笔记与掌握度</b><button data-close>收起 ✕</button></div>
+    <div class="rsec">
+      <h4>掌握度</h4>
+      <div class="status" id="status">
+        <button data-s="0">未学</button>
+        <button data-s="1">在读</button>
+        <button data-s="2">已熟</button>
+      </div>
+    </div>
+    <div class="rsec">
+      <h4>引注（一律繁体原文）</h4>
+      <div class="citeRow"><span class="k">夹注</span><span class="v" id="cInline"></span><span class="c" data-copy="inline">复制</span></div>
+      <div class="citeRow"><span class="k">脚注</span><span class="v" id="cFoot"></span><span class="c" data-copy="foot">复制</span></div>
+    </div>
+    <div class="rsec">
+      <h4>笔记（自动保存）</h4>
+      <textarea id="noteBox" placeholder="读书札记、疑问、待核之处…"></textarea>
+      <div class="rtools">
+        <button class="btn" id="exportMd">导出 MD</button>
+        <button class="btn" id="exportJson">备份 JSON</button>
+      </div>
+    </div>
+    <div class="rsec">
+      <h4>官称（按已熟条数解锁）</h4>
+      <div class="rankCard">
+        <div class="rk" id="rkName">律学生</div>
+        <div class="rankBar"><i id="rkBar" style="width:0%"></i></div>
+        <div class="nx" id="rkNext">—</div>
+      </div>
+    </div>
+    <div class="rsec" style="border-bottom:none">
+      <h4>复习</h4>
+      <div class="rtools">
+        <button class="btn pri" id="nextTodo">下一个待复习 →</button>
+      </div>
+      <div class="note" id="statLine" style="margin-top:8px"></div>
+    </div>
+  </div>
+</div>
+
+<div class="status-bar">
+  <span><kbd>j</kbd><kbd>k</kbd> 上下条</span>
+  <span><kbd>1</kbd>–<kbd>7</kbd> 切栏</span>
+  <span><kbd>g</kbd> 字形</span>
+  <span><kbd>m</kbd> 标已熟</span>
+  <span><kbd>b</kbd> 全部揭示</span>
+  <span><kbd>/</kbd> 检索</span>
+  <span class="sp" id="saved">—</span>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>律令与判牍 · 唐律疏议名例篇</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&display=swap">
+<style>
+:root{
+  --ink:#1b1916; --ink2:#4b453b; --ink3:#7d7466;
+  --paper:#f2ece0; --paper2:#fbf8f1; --paper3:#e9e1d2;
+  --cinnabar:#9a2f28; --cinnabar2:#b8493f; --gold:#a8843f;
+  --rule:#d6cab4; --rule2:#c3b49a;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--serif); color:var(--ink); background:var(--paper);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(168,132,63,.07), transparent 45%),
+    radial-gradient(circle at 82% 78%, rgba(154,47,40,.06), transparent 42%);
+  display:flex; flex-direction:column; min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+/* ============ 顶栏 ============ */
+.topbar{
+  border-bottom:1px solid var(--rule2); background:linear-gradient(180deg,#f7f2e8,#f2ece0);
+  padding:14px 22px 12px; display:flex; align-items:flex-end; gap:20px; flex-wrap:wrap;
+}
+.brand{display:flex; align-items:baseline; gap:12px}
+.seal{
+  width:34px;height:34px;background:var(--cinnabar);color:#fff;border-radius:3px;
+  display:grid;place-items:center;font-size:15px;font-weight:700;line-height:1.05;
+  letter-spacing:1px; padding:3px; text-align:center;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);
+}
+h1{font-size:19px;font-weight:700;letter-spacing:2px}
+.sub{font-size:12px;color:var(--ink3);letter-spacing:.5px;margin-top:2px}
+.meta{margin-left:auto;font-size:11.5px;color:var(--ink3);line-height:1.7;text-align:right}
+.meta b{color:var(--ink2);font-weight:600}
+.chip{
+  display:inline-block;padding:1px 7px;border:1px solid var(--rule2);border-radius:2px;
+  background:var(--paper2);font-size:11px;color:var(--ink2);margin-left:6px;
+}
+.chip.warn{border-color:#d8b7a8;color:#8d4636;background:#fbf1ec}
+/* ============ 布局 ============ */
+.layout{display:flex; flex:1; min-height:0; align-items:stretch}
+.sidebar{
+  width:246px; flex:0 0 246px; border-right:1px solid var(--rule2);
+  display:flex; flex-direction:column; min-height:0; background:rgba(251,248,241,.5);
+}
+.searchBox{padding:11px 12px; border-bottom:1px solid var(--rule)}
+.searchBox input{
+  width:100%; padding:7px 10px; font-family:var(--serif); font-size:13px;
+  border:1px solid var(--rule2); border-radius:2px; background:var(--paper2); color:var(--ink);
+}
+.searchBox input:focus{outline:none;border-color:var(--gold)}
+.searchBox .hint{font-size:10.5px;color:var(--ink3);margin-top:6px;letter-spacing:.3px}
+.tiaoList{overflow-y:auto; flex:1; padding:6px 0 30px}
+.juanHead{
+  font-size:11px;color:var(--ink3);letter-spacing:2px;padding:12px 14px 5px;
+  border-bottom:1px dotted var(--rule); margin-bottom:3px;
+}
+.tiaoItem{
+  display:flex; gap:8px; align-items:baseline; padding:6px 14px 6px 16px;
+  cursor:pointer; border-left:2px solid transparent; font-size:12.5px; line-height:1.5;
+}
+.tiaoItem:hover{background:rgba(168,132,63,.08)}
+.tiaoItem.on{background:rgba(154,47,40,.08); border-left-color:var(--cinnabar)}
+.tiaoItem .no{color:var(--cinnabar);font-weight:700;font-variant-numeric:tabular-nums;min-width:20px}
+.tiaoItem .lb{color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ============ 主区 ============ */
+main{flex:1; min-width:0; display:flex; flex-direction:column; min-height:0}
+.layers{
+  display:flex; gap:0; border-bottom:1px solid var(--rule2);
+  background:rgba(251,248,241,.6); overflow-x:auto;
+}
+.layers button{
+  font-family:var(--serif); font-size:13px; padding:11px 20px; border:none;
+  background:transparent; color:var(--ink3); cursor:pointer; white-space:nowrap;
+  border-bottom:2px solid transparent; letter-spacing:1px;
+}
+.layers button.on{color:var(--cinnabar); border-bottom-color:var(--cinnabar); font-weight:600}
+.layers button span{color:var(--gold);margin-right:5px;font-size:11px}
+.view{flex:1; overflow-y:auto; padding:26px 34px 70px; min-height:0}
+.tiaoTitle{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.tiaoTitle h2{font-size:22px;font-weight:700;letter-spacing:1px}
+.tiaoTitle .where{font-size:12.5px;color:var(--ink3);letter-spacing:1px}
+.rule{height:1px;background:linear-gradient(90deg,var(--cinnabar),var(--rule) 22%,transparent);margin:12px 0 20px}
+.prose{max-width:820px}
+/* 段落 */
+.seg{margin-bottom:19px; position:relative; padding-left:52px}
+.segTag{
+  position:absolute; left:0; top:3px; font-size:10.5px; letter-spacing:1px;
+  color:#fff; background:var(--ink3); padding:2px 5px; border-radius:2px;
+}
+.seg.law .segTag{background:var(--cinnabar)}
+.seg.note .segTag{background:var(--gold)}
+.seg.disc .segTag{background:#5a6b6f}
+.seg.qa .segTag{background:#6d6357}
+.seg.law .txt{font-size:19px; line-height:2.05; font-weight:600; letter-spacing:.6px}
+.seg.note .txt{font-size:14px; line-height:1.95; color:var(--ink2)}
+.seg.disc .txt{font-size:15.5px; line-height:2.05; color:var(--ink)}
+.seg.qa .txt{font-size:14.5px; line-height:2.0; color:var(--ink2)}
+.seg .txt b{color:var(--cinnabar);font-weight:600}
+.seg .btn{
+  display:inline-block;margin-left:8px;font-size:10.5px;color:var(--ink3);
+  border:1px solid var(--rule2);border-radius:2px;padding:1px 6px;cursor:pointer;
+  vertical-align:middle;opacity:0;transition:opacity .15s;
+}
+.seg:hover .btn{opacity:1}
+.seg .btn:hover{color:var(--cinnabar);border-color:var(--cinnabar2)}
+/* 竖排 */
+.prose.vert{writing-mode:vertical-rl; height:min(66vh,620px); max-width:none; display:flex; gap:22px; padding-left:0}
+.prose.vert .seg{padding:0;margin:0}
+.prose.vert .segTag{position:static;display:block;margin-bottom:8px;letter-spacing:2px}
+.prose.vert .txt{line-height:2.0}
+/* 工具条 */
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.tbtn{
+  font-family:var(--serif);font-size:12px;padding:5px 12px;border:1px solid var(--rule2);
+  background:var(--paper2);color:var(--ink2);border-radius:2px;cursor:pointer;
+}
+.tbtn:hover{border-color:var(--gold);color:var(--ink)}
+.tbtn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+/* 引注块 */
+.citeBlock{
+  margin-top:8px;border:1px solid var(--rule2);background:var(--paper2);
+  padding:14px 16px;border-radius:2px;position:relative;
+}
+.citeBlock:before{
+  content:"引注";position:absolute;top:-9px;left:12px;background:var(--paper);
+  padding:0 6px;font-size:10.5px;color:var(--gold);letter-spacing:2px;
+}
+.citeRow{display:flex;gap:10px;align-items:flex-start;margin:7px 0;font-size:12.5px;line-height:1.85}
+.citeRow .k{color:var(--ink3);flex:0 0 46px;font-size:11px;letter-spacing:1px;padding-top:2px}
+.citeRow .v{color:var(--ink2);flex:1;word-break:break-all}
+.citeRow .cp{flex:0 0 auto;font-size:10.5px;border:1px solid var(--rule2);border-radius:2px;
+  padding:1px 6px;cursor:pointer;color:var(--ink3);background:var(--paper)}
+.citeRow .cp:hover{color:var(--cinnabar);border-color:var(--cinnabar2)}
+/* 卡片/空态 */
+.card{
+  border:1px solid var(--rule2);background:rgba(251,248,241,.7);
+  padding:18px 20px;border-radius:2px;margin-bottom:18px;
+}
+.card h3{font-size:14.5px;letter-spacing:1.5px;margin-bottom:10px;display:flex;align-items:center;gap:9px}
+.card h3:before{content:"";width:3px;height:14px;background:var(--cinnabar);display:inline-block}
+.card p{font-size:13px;line-height:1.95;color:var(--ink2);margin-bottom:8px}
+.card p:last-child{margin-bottom:0}
+.empty{
+  border:1px dashed var(--rule2);background:rgba(233,225,210,.35);
+  padding:22px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:2;
+  border-radius:2px;
+}
+.empty b{color:var(--cinnabar);font-weight:600}
+.collList{list-style:none}
+.collList li{
+  font-size:12.5px;line-height:1.95;color:var(--ink2);padding:8px 0;
+  border-bottom:1px dotted var(--rule);
+}
+.collList li:last-child{border-bottom:none}
+.collList .mk{color:var(--cinnabar);font-weight:700;margin-right:7px}
+/* 图谱 */
+.ladder{display:flex;flex-direction:column;gap:0;margin-bottom:6px}
+.ladder .rung{
+  display:flex;gap:14px;align-items:baseline;padding:11px 14px;
+  border-bottom:1px solid var(--rule);font-size:13.5px;line-height:1.8;
+}
+.ladder .rung:first-child{border-top:1px solid var(--rule)}
+.ladder .rung .lv{
+  flex:0 0 54px;font-size:11px;color:#fff;background:var(--ink3);
+  text-align:center;padding:2px 0;border-radius:2px;letter-spacing:1px;
+}
+.ladder .rung:nth-child(1) .lv{background:#a89478}
+.ladder .rung:nth-child(2) .lv{background:#8d7a5e}
+.ladder .rung:nth-child(3) .lv{background:#6f5f49}
+.ladder .rung:nth-child(4) .lv{background:#8a4a3c}
+.ladder .rung:nth-child(5) .lv{background:var(--cinnabar)}
+.ladder .rung .tx{flex:1;color:var(--ink)}
+.grid10{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:9px}
+.evilCell{
+  border:1px solid var(--rule2);background:var(--paper2);padding:10px 11px;
+  border-radius:2px;cursor:pointer;transition:.15s;
+}
+.evilCell:hover{border-color:var(--cinnabar2);background:#fcf4ef;transform:translateY(-1px)}
+.evilCell .o{font-size:10.5px;color:var(--gold);letter-spacing:1px}
+.evilCell .n{font-size:14.5px;font-weight:700;margin:3px 0 4px;letter-spacing:.5px}
+.evilCell .d{font-size:11px;color:var(--ink3);line-height:1.6;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+table.checkT{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+table.checkT th,table.checkT td{padding:7px 10px;border-bottom:1px solid var(--rule);text-align:left}
+table.checkT th{color:var(--ink3);font-weight:400;font-size:11px;letter-spacing:1px}
+table.checkT td.ok{color:#3f6b4a;font-weight:600}
+/* 口播稿 */
+.script{
+  border:1px solid var(--rule2);background:var(--paper2);padding:20px 22px;
+  font-size:14.5px;line-height:2.15;color:var(--ink);white-space:pre-wrap;
+  border-radius:2px;min-height:220px;
+}
+.script .q{color:var(--cinnabar);font-weight:600}
+.shotCard{
+  width:100%;max-width:640px;aspect-ratio:16/9;background:var(--paper2);
+  border:1px solid var(--rule2);padding:30px 34px;display:flex;flex-direction:column;
+  justify-content:center;position:relative;box-shadow:0 2px 16px rgba(27,25,22,.08);
+}
+.shotCard:after{
+  content:"";position:absolute;inset:9px;border:1px solid rgba(168,132,63,.35);pointer-events:none;
+}
+.shotCard .q{font-size:19px;line-height:1.95;font-weight:600;letter-spacing:.6px;margin-bottom:14px}
+.shotCard .src{font-size:11.5px;color:var(--ink3);line-height:1.8;border-top:1px solid var(--rule);padding-top:10px}
+.shotCard .seal2{position:absolute;right:26px;bottom:24px;width:38px;height:38px;
+  border:2px solid var(--cinnabar);color:var(--cinnabar);display:grid;place-items:center;
+  font-size:11px;letter-spacing:2px;text-align:center;line-height:1.2;transform:rotate(-4deg)}
+/* 侧栏下：常驻页脚 */
+footer{
+  border-top:1px solid var(--rule2);padding:9px 22px;font-size:10.5px;color:var(--ink3);
+  background:rgba(251,248,241,.6);line-height:1.7;
+}
+footer b{color:var(--ink2)}
+.toast{
+  position:fixed;left:50%;bottom:44px;transform:translateX(-50%) translateY(12px);
+  background:var(--ink);color:var(--paper);font-size:12.5px;padding:8px 18px;
+  border-radius:2px;opacity:0;pointer-events:none;transition:.22s;z-index:99;
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:900px){
+  .layout{flex-direction:column}
+  .sidebar{width:100%;flex:none;max-height:180px;border-right:none;border-bottom:1px solid var(--rule2)}
+  .view{padding:20px 18px 60px}
+  .meta{display:none}
+  .seg{padding-left:0}
+  .segTag{position:static;display:inline-block;margin-bottom:6px}
+  .prose.vert{height:auto;writing-mode:horizontal-tb;display:block}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="seal">律令<br>判牍</div>
+    <div>
+      <h1>唐律疏议 · 名例篇</h1>
+      <div class="sub">律典原文 · 校勘 · 制度图谱 · 口播稿　　四层结构逐层展开</div>
+    </div>
+  </div>
+  <div class="meta" id="metaLine"></div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="searchBox">
+      <input id="q" type="search" placeholder="检索条文、疏议、注…" autocomplete="off">
+      <div class="hint" id="qHint">共 <b id="tiaoCount"></b> 条 · 简繁皆可</div>
+    </div>
+    <div class="tiaoList" id="tiaoList"></div>
+  </aside>
+
+  <main>
+    <nav class="layers" id="layers">
+      <button data-l="1" class="on"><span>壹</span>史料精读</button>
+      <button data-l="2"><span>贰</span>古今研究</button>
+      <button data-l="3"><span>叁</span>制度图谱</button>
+      <button data-l="4"><span>肆</span>可视呈现</button>
+    </nav>
+    <div class="view" id="view"></div>
+  </main>
+</div>
+
+<footer>
+  <b>数据</b>　国学导航转录《故唐律疏议》繁体全文，据刘俊文点校本系统　·
+  <b>引注体例</b>　《政法论坛》注释体例·古籍条；文中夹注依《法学引注手册》第8条　·
+  <b>限制</b>　网络源不保留逐页分页，页码待依纸本核；现代研究条目尚未录入
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DB = /*__DATA__*/;
+
+const state = { idx: 0, layer: 1, vert: false, q: '' };
+const $ = s => document.querySelector(s);
+const LAYER_CLASS = { '律文':'law', '注':'note', '疏议':'disc', '问答':'qa', '其他':'disc' };
+const LAYER_LABEL = { '律文':'律文', '注':'注', '疏议':'疏议', '问答':'问答', '其他':'续文' };
+
+/* ---------- 工具 ---------- */
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('on'), 1500);
+}
+function copy(text){
+  navigator.clipboard.writeText(text).then(()=>toast('已复制'), ()=>toast('复制失败，请手动选择'));
+}
+function esc(s){ return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function segText(t){ return t.segs.map(s=>s.text).join(''); }
+function matches(t, q){
+  if(!q) return true;
+  return segText(t).includes(q) || String(t.no) === q || (t.label||'').includes(q);
+}
+
+/* ---------- 侧栏 ---------- */
+function renderList(){
+  const q = state.q.trim();
+  let html = '', lastJ = null, n = 0;
+  DB.tiaos.forEach((t, i) => {
+    if(!matches(t, q)) return;
+    n++;
+    if(t.juan !== lastJ){ html += `<div class="juanHead">${t.juan} · ${t.pian||''}</div>`; lastJ = t.juan; }
+    html += `<div class="tiaoItem ${i===state.idx?'on':''}" data-i="${i}">
+      <span class="no">${t.no}</span><span class="lb">${esc(t.label||'')}</span></div>`;
+  });
+  $('#tiaoList').innerHTML = html || `<div class="empty" style="margin:14px">库中无匹配条文</div>`;
+  $('#tiaoCount').textContent = n;
+  $('#tiaoList').querySelectorAll('.tiaoItem').forEach(el=>{
+    el.onclick = () => { state.idx = +el.dataset.i; state.layer = state.layer; render(); };
+  });
+}
+
+/* ---------- 第一层：史料精读 ---------- */
+function view1(t){
+  const segs = t.segs.map(s=>{
+    const cls = LAYER_CLASS[s.layer] || 'disc';
+    return `<div class="seg ${cls}">
+      <span class="segTag">${LAYER_LABEL[s.layer]||s.layer}</span>
+      <span class="txt">${esc(s.text)}<span class="btn" data-copy="${esc(s.text)}">取此句</span></span>
+    </div>`;
+  }).join('');
+
+  return `<div class="tiaoTitle">
+      <h2>第 ${t.no} 条</h2>
+      <span class="where">${t.juan} · ${t.pian||''}</span>
+      ${t.page ? `<span class="chip">第${t.page}页</span>` : `<span class="chip warn">页码待核</span>`}
+      <span class="chip">${t.segs.length} 段</span>
+    </div>
+    <div class="rule"></div>
+    <div class="toolbar">
+      <button class="tbtn ${state.vert?'on':''}" id="btnVert">${state.vert?'竖排':'竖排'}</button>
+      <button class="tbtn" id="btnAll">复制整条原文</button>
+      <span style="font-size:11.5px;color:var(--ink3)">引文一律繁体原样照录，不改字</span>
+    </div>
+    <div class="prose ${state.vert?'vert':''}">${segs}</div>
+    <div style="margin-top:26px" class="citeBlock">
+      <div class="citeRow"><span class="k">夹注</span><span class="v">${esc(t.inline)}</span>
+        <span class="cp" data-copy="${esc(t.inline)}">复制</span></div>
+      <div class="citeRow"><span class="k">脚注</span><span class="v">${esc(t.footnote)}</span>
+        <span class="cp" data-copy="${esc(t.footnote)}">复制</span></div>
+      <div class="citeRow"><span class="k">说明</span><span class="v" style="color:var(--ink3);font-size:11.5px">
+        夹注用于正文短引；脚注为完整著录，依《政法论坛》体例须标点校者与页码${t.page?'':'，本条页码尚未据纸本核实'}</span></div>
+    </div>`;
+}
+
+/* ---------- 第二层：古今研究 ---------- */
+function view2(t){
+  const coll = t.collation && t.collation.length
+    ? `<ul class="collList">${t.collation.map(c=>
+        `<li><span class="mk">〔${esc(c.marker)}〕</span>${esc(c.text)}</li>`).join('')}</ul>`
+    : `<div class="empty">本条在本卷校勘记中<b>未见校改条目</b><br>
+        不代表无版本差异，仅说明网络转录的校勘记未涉及本条</div>`;
+
+  return `<div class="tiaoTitle"><h2>第 ${t.no} 条</h2>
+      <span class="where">${t.juan} · ${t.pian||''}</span></div>
+    <div class="rule"></div>
+
+    <div class="card">
+      <h3>古人说法 · 版本校勘</h3>
+      <p style="color:var(--ink3);font-size:11.5px">
+        点校者与历代刻本的分歧记录，属「古人说法」，不是本台判断。改字依据见各条。</p>
+      ${coll}
+    </div>
+
+    <div class="card">
+      <h3>现代研究</h3>
+      <div class="empty">
+        <b>本条现代研究尚未录入</b><br>
+        录入要求：作者 + 文献名 + 卷期/版本 + 页码 + 该条观点摘要，<br>
+        且须区分<b>学术共识</b>与<b>孤例</b>。未录入前此栏留空，不以模型生成补位。
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>本台说明</h3>
+      <p>以上两栏性质不同：校勘记是可直接复核的版本证据；现代研究是他人观点，须标作者与文献，不得写成本台判断。</p>
+      <p style="color:var(--ink3);font-size:11.5px">争议未决者应写出争议双方与分歧点；孤例须单独标注，不得与共识并列。</p>
+    </div>`;
+}
+
+/* ---------- 第三层：制度图谱 ---------- */
+function view3(t){
+  const ladder = DB.fivePunish.map((f,i)=>{
+    const names = ['笞','杖','徒','流','死'];
+    return `<div class="rung">
+      <span class="lv">${names[i]||''}刑</span>
+      <span class="tx">${esc(f.text)}</span>
+      <span style="font-size:11px;color:var(--ink3);cursor:pointer" data-goto="${f.no}">第${f.no}条</span>
+    </div>`;
+  }).join('');
+
+  const evil = DB.tenEvil.map(e=>
+    `<div class="evilCell" data-goto="6">
+      <div class="o">${esc(e.ord)}曰</div><div class="n">${esc(e.name)}</div>
+      <div class="d">${esc(e.text.replace(/^[一二三四五六七八九十]+曰[^。]*。/,''))}</div>
+    </div>`).join('');
+
+  const delib = DB.eightDelib.map(e=>
+    `<div class="evilCell" data-goto="7">
+      <div class="o">${esc(e.ord)}曰</div><div class="n">${esc(e.name)}</div>
+      <div class="d">${esc(e.text.replace(/^[一二三四五六七八九十]+曰[^。]*。/,''))}</div>
+    </div>`).join('');
+
+  const checks = DB.checks.map(c=>
+    `<tr><td>${c.juan}</td><td>${c.pian||''}</td><td>${c.declared??'—'}</td>
+     <td>${c.extracted}</td><td class="${c.ok?'ok':''}">${c.ok?'自洽':'待核'}</td></tr>`).join('');
+
+  return `<div class="tiaoTitle"><h2>制度图谱</h2>
+      <span class="where">命题：名例篇的刑罚体系与两类特别条目</span></div>
+    <div class="rule"></div>
+
+    <div class="card">
+      <h3>五刑等第（第1–5条）</h3>
+      <p style="color:var(--ink3);font-size:11.5px">律文原样照录；点击条号可跳转。口径：名例篇首五条，唐永徽律。</p>
+      <div class="ladder">${ladder}</div>
+    </div>
+
+    <div class="card">
+      <h3>十恶十目（第6条）</h3>
+      <p style="color:var(--ink3);font-size:11.5px">子目名取自条内律文，非另拟。点击回到第6条。</p>
+      <div class="grid10">${evil}</div>
+    </div>
+
+    <div class="card">
+      <h3>八议八目（第7条）</h3>
+      <div class="grid10">${delib}</div>
+    </div>
+
+    <div class="card">
+      <h3>条次自洽核验</h3>
+      <p style="color:var(--ink3);font-size:11.5px">
+        以卷首「凡N条」自称数与解析所得条数对账。口径：六卷名例。</p>
+      <table class="checkT"><thead><tr><th>卷</th><th>篇</th><th>自称</th><th>实切</th><th>结果</th></tr></thead>
+      <tbody>${checks}</tbody></table>
+    </div>`;
+}
+
+/* ---------- 第四层：可视呈现 ---------- */
+function view4(t){
+  const law = t.segs.find(s=>s.layer==='律文');
+  const disc = t.segs.find(s=>s.layer==='疏议');
+  const lawTxt = law ? law.text : '';
+  const discTxt = disc ? disc.text.replace(/^【疏】議曰：/,'').slice(0,70) : '';
+  const nColl = (t.collation||[]).length;
+
+  const script =
+`《唐律疏议》名例篇第${t.no}条。
+律文说：「${lawTxt}」（${t.inline}）
+${discTxt ? `疏议的解释是：「${discTxt}…」` : ''}${nColl ? `\n这一条在点校本里有 ${nColl} 处校改，改字依据见校勘记。` : ''}
+出处：${t.footnote}`;
+
+  return `<div class="tiaoTitle"><h2>第 ${t.no} 条 · 口播稿</h2>
+      <span class="where">每条史实均可回溯至上方引注</span></div>
+    <div class="rule"></div>
+
+    <div class="toolbar">
+      <button class="tbtn" data-copy="${esc(script)}">复制口播稿</button>
+      <span style="font-size:11.5px;color:var(--ink3)">约 ${Math.round(script.length/4.2)} 秒（按每秒 4 字计）</span>
+    </div>
+    <div class="script">${esc(script).replace(/「([^」]*)」/g,'<span class="q">「$1」</span>')}</div>
+
+    <div class="card" style="margin-top:24px">
+      <h3>截图卡（16:9，可直接截取用于视频）</h3>
+      <div class="shotCard">
+        <div class="q">${esc(lawTxt)}</div>
+        <div class="src">${esc(t.footnote)}</div>
+        <div class="seal2">律令<br>判牍</div>
+      </div>
+    </div>`;
+}
+
+/* ---------- 渲染 ---------- */
+function render(){
+  const t = DB.tiaos[state.idx];
+  const v = $('#view');
+  v.innerHTML = [view1,view2,view3,view4][state.layer-1](t);
+  v.scrollTop = 0;
+
+  document.querySelectorAll('#layers button').forEach(b=>
+    b.classList.toggle('on', +b.dataset.l === state.layer));
+
+  v.querySelectorAll('[data-copy]').forEach(el=>
+    el.onclick = e => { e.stopPropagation(); copy(el.dataset.copy); });
+  v.querySelectorAll('[data-goto]').forEach(el=>
+    el.onclick = () => {
+      const no = +el.dataset.goto;
+      const i = DB.tiaos.findIndex(x=>x.no===no);
+      if(i>=0){ state.idx=i; state.layer=1; render(); }
+    });
+  const bv = $('#btnVert');
+  if(bv) bv.onclick = () => { state.vert = !state.vert; render(); };
+  const ba = $('#btnAll');
+  if(ba) ba.onclick = () => copy(DB.tiaos[state.idx].segs.map(s=>s.text).join('\n'));
+
+  renderList();
+}
+
+/* ---------- 启动 ---------- */
+$('#metaLine').innerHTML =
+  `<b>${DB.work}</b><br>${DB.dynasty} · ${DB.period||''}<br>
+   ${DB.collator}点校 · ${DB.edition.split('（')[0]}<br>
+   已入库 ${DB.tiaos.length} 条 / ${DB.segTotal} 段 · 校勘记 ${DB.collationTotal} 条`;
+
+document.querySelectorAll('#layers button').forEach(b=>
+  b.onclick = () => { state.layer = +b.dataset.l; render(); });
+
+let qt;
+$('#q').oninput = e => {
+  clearTimeout(qt);
+  qt = setTimeout(()=>{ state.q = e.target.value; renderList(); }, 120);
+};
+
+state.idx = Math.max(0, DB.tiaos.findIndex(t=>t.no===48));
+render();
+</script>
+</body>
+</html>
